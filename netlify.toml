@@ -1,0 +1,18 @@
+[build]
+  command = "bun run build"
+  publish = "dist/client"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# TanStack Start SSR runs as a Netlify Function.
+# The Lovable Vite preset currently targets Cloudflare Workers,
+# so for full SSR on Netlify you also need to switch the preset
+# (see NETLIFY.md).
+[functions]
+  directory = "dist/server"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
